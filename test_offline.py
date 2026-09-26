@@ -40,7 +40,7 @@ def section(title):
 # ---------------------------------------------------------------------------
 section("Listing parser (live fixture)")
 
-listing_html = (BASE / "listing.html").read_text(encoding="utf-8")
+listing_html = (BASE / "tests" / "fixtures" / "listing.html").read_text(encoding="utf-8")
 projects = m.MostaqlScraper.parse_listing(listing_html)
 
 check("parses 25 rows", len(projects) == 25, f"got {len(projects)}")
@@ -93,7 +93,7 @@ check("brief extracted", syn and syn[0].brief == "نبذة")
 # ---------------------------------------------------------------------------
 section("Detail parser (live fixture, 1 bid)")
 
-detail_html = (BASE / "detail.html").read_text(encoding="utf-8")
+detail_html = (BASE / "tests" / "fixtures" / "detail.html").read_text(encoding="utf-8")
 d = m.MostaqlScraper.parse_detail(detail_html)
 
 print(f"  budget={d.budget_raw!r} min={d.budget_min} max={d.budget_max}")
@@ -121,14 +121,14 @@ check("description has no panel heading",
       not d.description.startswith("تفاصيل المشروع"), repr(d.description[:30]))
 check("description2 has no panel heading",
       not m.MostaqlScraper.parse_detail(
-          (BASE / "detail2.html").read_text(encoding="utf-8")
+          (BASE / "tests" / "fixtures" / "detail2.html").read_text(encoding="utf-8")
       ).description.startswith("تفاصيل المشروع"))
 
 
 # ---------------------------------------------------------------------------
 section("Detail parser: bid-page cap (76-bid project renders 50)")
 
-detail2_html = (BASE / "detail2.html").read_text(encoding="utf-8")
+detail2_html = (BASE / "tests" / "fixtures" / "detail2.html").read_text(encoding="utf-8")
 d2 = m.MostaqlScraper.parse_detail(detail2_html)
 
 print(f"  bids={d2.bids} capped={d2.bids_capped} raw={d2.bids_raw!r}")
